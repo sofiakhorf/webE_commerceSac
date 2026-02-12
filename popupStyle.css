@@ -1,0 +1,208 @@
+/* Styles pour le Popup Produit */
+.popup-overlay {
+    position: fixed; /* Reste en place même au scroll */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* Fond semi-transparent */
+    display: none; /* Caché par défaut */
+    justify-content: center;
+    align-items: center;
+    z-index: 2000; /* Au-dessus de tout le reste */
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.popup-overlay.visible {
+    display: flex; /* Affiché quand la classe .visible est ajoutée */
+}
+
+.popup-content {
+    background-color: #ffffff;
+    padding: 25px 30px;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px  rgba(0, 0, 0, 0.2);
+    position: relative;
+    width: 90%;
+    max-width: 700px; /* Largeur max du popup */
+    max-height: 90vh; /* Hauteur max */
+    overflow-y: auto; /* Permet le scroll si contenu trop grand */
+}
+
+.popup-close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 30px;
+    font-weight: bold;
+    color: #888;
+    cursor: pointer;
+    line-height: 1;
+}
+.popup-close-btn:hover {
+    color: #333;
+}
+
+.popup-body {
+    display: flex;
+    gap: 25px;
+    margin-top: 15px; /* Espace sous le bouton fermer */
+}
+
+.popup-img {
+    width: 40%;
+    max-width: 250px;
+    height: auto;
+    object-fit: contain; /* Conserve les proportions */
+    border-radius: 5px;
+}
+
+.popup-info {
+    flex: 1; /* Prend l'espace restant */
+    display: flex;
+    flex-direction: column;
+}
+
+#popup-title {
+    font-family: "Italianno", cursive;
+    font-size: 38px;
+    color: #4a2c2a;
+    margin-bottom: 10px;
+    margin-top: 0;
+}
+
+#popup-desc {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    flex-grow: 1; /* Pousse le prix/quantité vers le bas */
+}
+
+.popup-price {
+    font-size: 22px;
+    font-weight: bold;
+    color: #3D2E2E;
+    margin-bottom: 20px;
+}
+
+.popup-quantity {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.popup-quantity label {
+    margin-right: 10px;
+    font-size: 16px;
+    color: #333;
+}
+
+.popup-quantity input[type="number"] {
+    width: 50px;
+    text-align: center;
+    padding: 5px 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    /* Cache les flèches natives */
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+/* Cache les flèches pour Chrome, Safari, Edge, Opera */
+.popup-quantity input[type=number]::-webkit-inner-spin-button,
+.popup-quantity input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+
+.popup-quantity .quantity-btn {
+    background-color: #eee;
+    border: 1px solid #ccc;
+    color: #333;
+    cursor: pointer;
+    padding: 5px 10px;
+    font-size: 16px;
+    line-height: 1;
+    border-radius: 4px;
+}
+.popup-quantity .quantity-btn:hover {
+    background-color: #ddd;
+}
+.popup-quantity .quantity-btn[data-action="decrease"] {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-right: none;
+}
+.popup-quantity .quantity-btn[data-action="increase"] {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-left: none;
+}
+
+
+.popup-buy-button {
+    width: 100%;
+    background-color: #3D2E2E;
+    color: white;
+    font-family: "Italianno", cursive;
+    font-size: 22px;
+    border-radius: 5px;
+    border: none;
+    padding: 12px 0;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.popup-buy-button:hover {
+    background-color: #2a1e1e;
+}
+
+/* Responsive pour le Popup */
+@media screen and (max-width: 768px) {
+    .popup-content {
+        padding: 20px;
+        max-width: 90%;
+    }
+    .popup-body {
+        flex-direction: column; /* Empile image et infos */
+        align-items: center; /* Centre l'image */
+    }
+    .popup-img {
+        width: 60%;
+        max-width: 200px; /* Réduit l'image */
+        margin-bottom: 15px;
+    }
+    #popup-title {
+        font-size: 32px;
+        text-align: center;
+    }
+    #popup-desc {
+       font-size: 14px;
+       text-align: center;
+    }
+    .popup-price {
+        font-size: 20px;
+        text-align: center;
+    }
+     .popup-quantity {
+        justify-content: center; /* Centre les contrôles de quantité */
+    }
+}
+
+@media screen and (max-width: 480px) {
+    #popup-title {
+        font-size: 28px;
+    }
+    .popup-price {
+        font-size: 18px;
+    }
+    .popup-buy-button {
+        font-size: 20px;
+        padding: 10px 0;
+    }
+}

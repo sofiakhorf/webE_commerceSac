@@ -1,0 +1,123 @@
+
+
+main {
+    padding: 40px 20px; 
+    background-color: #f1e6e6; 
+}
+
+.product-container {
+    display: flex; 
+    flex-wrap: wrap; 
+    justify-content: center; 
+    gap: 30px; 
+    max-width: 1200px; 
+    margin: 0 auto; 
+}
+
+.product-card {
+    background-color: #ffffff; 
+    border: 1px solid #dcdcdc; 
+    border-radius: 8px; 
+    width: 280px; 
+    overflow: hidden; /* Empêche le contenu de déborder */
+    box-shadow: 0 4px 8px #b9afaf; /* Ombre portée subtile */
+    display: flex; 
+    flex-direction: column; 
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Animation au survol */
+}
+
+.product-card:hover {
+    transform: translateY(-5px); /* Léger soulèvement au survol */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); /* Ombre plus prononcée */
+}
+
+.product-image {
+    width: 100%; 
+    height: 280px; 
+    object-fit: cover; 
+    display: block; 
+}
+
+.product-info {
+    padding: 15px; 
+    text-align: left; 
+    font-family: Arial, sans-serif;
+    flex-grow: 1; /* Permet à cette section de grandir pour remplir l'espace */
+    display: flex;
+    flex-direction: column;
+}
+
+.product-title {
+    font-family: "Italianno", cursive; 
+    font-size: 28px; 
+    color: #4a2c2a; 
+    margin-bottom: 8px;
+    
+}
+
+.product-description {
+    font-size: 14px; 
+    color: #555; 
+    margin-bottom: 15px;
+    line-height: 1.4;
+    flex-grow: 1; 
+}
+
+.product-price {
+    font-size: 18px; 
+    font-weight: bold; 
+    color: #3D2E2E;
+    margin-bottom: 15px;
+}
+
+.product-buy-button {
+    width: 100%; 
+    background-color: #3D2E2E; 
+    color: white; 
+    font-family: "Italianno", cursive; 
+    font-size: 20px; 
+    border-radius: 5px; 
+    border: none;
+    padding: 10px 0; 
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: auto; /* Pousse le bouton vers le bas */
+}
+
+.product-buy-button:hover {
+    background-color: #2a1e1e; 
+}
+
+
+
+
+@media screen and (max-width: 768px) {
+    .product-card {
+        width: calc(50% - 20px); /* Deux cartes par ligne avec un espace */
+    }
+    main {
+        padding: 30px 15px;
+    }
+}
+
+
+@media screen and (max-width: 480px) {
+    .product-card {
+        width: calc(90% - 20px); /* Une carte par ligne */
+        margin-left: auto;
+        margin-right: auto;
+    }
+     main {
+        padding: 20px 10px;
+    }
+    .product-title {
+        font-size: 24px;
+    }
+    .product-price {
+        font-size: 16px;
+    }
+    .product-buy-button {
+        font-size: 18px;
+        padding: 8px 0;
+    }
+}

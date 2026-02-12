@@ -1,0 +1,165 @@
+/* style/loginStyle.css */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f1e6e6; /* Couleur de fond similaire à main */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    border: 15px solid #4a2c2a; /* Reprend la bordure du body */
+    box-sizing: border-box;
+}
+
+.login-container {
+    background-color: #ffffff;
+    padding: 30px 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    width: 90%;
+    max-width: 400px; /* Limite la largeur sur grand écran */
+    text-align: center;
+}
+
+#logo-login {
+    font-family: "Italianno", cursive;
+    color: #4a2c2a;
+    font-size: 70px; /* Taille du logo ajustée */
+    margin-bottom: 15px;
+    font-style: italic;
+}
+
+.login-container h2 {
+    font-family: "Italianno", cursive;
+    color: #3D2E2E;
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #555;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-group input[type="email"],
+.form-group input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box; /* Important pour que padding ne dépasse pas */
+    font-size: 16px;
+}
+
+.login-button {
+    width: 100%;
+    background-color: #3D2E2E;
+    color: white;
+    font-family: "Italianno", cursive;
+    font-size: 22px;
+    border-radius: 5px;
+    border: none;
+    padding: 12px 0;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+}
+
+.login-button:hover {
+    background-color: #2a1e1e;
+}
+
+.register-link {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #555;
+}
+
+.register-link a {
+    color: #4a2c2a;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media screen and (max-width: 480px) {
+    body {
+        border-width: 10px;
+    }
+    .login-container {
+        padding: 20px 25px;
+    }
+    #logo-login {
+        font-size: 60px;
+    }
+    .login-container h2 {
+        font-size: 26px;
+    }
+    .form-group input[type="email"],
+    .form-group input[type="password"] {
+        padding: 10px;
+        font-size: 14px;
+    }
+    .login-button {
+        font-size: 20px;
+        padding: 10px 0;
+    }
+}
+
+
+.alert {
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.alert.error {
+    background-color: #ffebee;
+    color: #c62828;
+    border: 1px solid #ef9a9a;
+}
+
+.alert.success {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #a5d6a7;
+}
+
+.radio-group {
+    display: flex;
+    gap: 15px;
+    margin-top: 8px;
+}
+
+.radio-group label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+input[type="radio"] {
+    margin: 0;
+}
+
+@media screen and (max-width: 480px) {
+    .radio-group {
+        flex-direction: column;
+        gap: 5px;
+    }
+}
